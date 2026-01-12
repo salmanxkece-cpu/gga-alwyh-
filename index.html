@@ -3,160 +3,99 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RANXYZ OFFICIAL | DARK STORE</title>
+    <title>RANXYZ OFFICIAL | UNDERWORLD SYSTEM</title>
+    
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Nosifer&family=Orbitron:wght@400;700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    
     <style>
         :root {
-            --primary-glow: #ff0000;
-            --secondary-glow: #330000;
-            --bg-dark: #050505;
+            --primary: #ff0000;
+            --dark: #050505;
             --card-bg: rgba(15, 15, 15, 0.9);
         }
 
         body {
             font-family: 'Poppins', sans-serif;
-            background-color: var(--bg-dark);
+            background-color: var(--dark);
             background-image: radial-gradient(circle at top, #2b0000, #050505);
             color: #ffffff;
-            margin: 0;
-            display: flex;
-            justify-content: center;
+            margin: 0; padding: 0;
             overflow-x: hidden;
+            display: flex; justify-content: center;
         }
 
         .container {
-            width: 100%;
-            max-width: 450px;
-            padding: 20px;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
+            width: 100%; max-width: 450px;
+            padding: 20px; min-height: 100vh;
+            display: flex; flex-direction: column; z-index: 10;
         }
 
-        /* Banner Glitch Style */
-        .banner-container {
-            width: 100%;
-            border: 2px solid var(--primary-glow);
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 0 20px var(--primary-glow);
-            margin-bottom: 25px;
-            position: relative;
-        }
+        /* Status & Marquee */
+        .status-bar { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 10px; }
+        .dot { width: 8px; height: 8px; background: #00ff00; border-radius: 50%; box-shadow: 0 0 10px #00ff00; animation: pulse 1.5s infinite; }
+        .marquee-alert { background: rgba(255, 0, 0, 0.1); color: var(--primary); font-family: 'Orbitron'; font-size: 0.6rem; padding: 5px; border-top: 1px solid var(--primary); border-bottom: 1px solid var(--primary); margin-bottom: 20px; }
 
-        .banner-container img {
-            width: 100%;
-            display: block;
-            filter: contrast(110%) brightness(80%);
-        }
+        /* VIDEO BANNER */
+        .banner-container { width: 100%; border: 2px solid var(--primary); border-radius: 15px; overflow: hidden; box-shadow: 0 0 20px var(--primary); margin-bottom: 25px; }
+        .banner-container video { width: 100%; display: block; filter: brightness(0.7) contrast(1.2); }
 
-        /* Header Text */
-        header { text-align: center; margin-bottom: 30px; }
+        header h1 { font-family: 'Nosifer', cursive; font-size: 2.5rem; color: var(--primary); text-shadow: 0 0 15px var(--primary); margin: 0; text-align: center; }
+        header p { font-family: 'Orbitron', sans-serif; font-size: 0.7rem; text-align: center; letter-spacing: 5px; color: #888; margin-bottom: 30px; }
 
-        h1 {
-            font-family: 'Nosifer', cursive;
-            font-size: 2.2rem;
-            color: var(--primary-glow);
-            text-shadow: 0 0 15px var(--primary-glow);
-            margin: 0;
-            letter-spacing: 2px;
-        }
+        /* Menu Buttons */
+        .menu-list { display: flex; flex-direction: column; gap: 15px; }
+        .menu-btn { background: var(--card-bg); border: 1px solid #333; border-left: 5px solid var(--primary); padding: 20px; border-radius: 12px; text-decoration: none; color: white; display: flex; align-items: center; transition: 0.3s; backdrop-filter: blur(5px); position: relative; overflow: hidden; }
+        .menu-btn:hover { transform: scale(1.05); background: #1a0000; box-shadow: 0 0 20px rgba(255, 0, 0, 0.4); }
+        .menu-btn i { font-size: 1.8rem; color: var(--primary); margin-right: 20px; width: 40px; text-align: center; }
+        .menu-text b { display: block; font-family: 'Orbitron', sans-serif; font-size: 1rem; }
+        .menu-text small { font-size: 0.7rem; color: #666; }
 
-        .tagline {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.7rem;
-            color: #888;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            margin-top: 10px;
-        }
+        /* Music Floating Button */
+        #music-toggle { position: fixed; top: 20px; right: 20px; z-index: 1000; background: rgba(10,0,0,0.8); border: 1px solid var(--primary); border-radius: 50%; width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--primary); box-shadow: 0 0 10px var(--primary); }
 
-        /* Menu List */
-        .menu-list {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
+        /* Purchase Notif */
+        #purchase-notif { position: fixed; bottom: 20px; left: 20px; background: rgba(10, 0, 0, 0.95); border-left: 4px solid var(--primary); padding: 10px 15px; border-radius: 5px; display: flex; align-items: center; gap: 10px; transform: translateX(-150%); transition: 0.5s; z-index: 1000; font-size: 0.7rem; }
 
-        .menu-btn {
-            background: var(--card-bg);
-            border: 1px solid #333;
-            border-left: 5px solid var(--primary-glow);
-            padding: 20px;
-            border-radius: 12px;
-            text-decoration: none;
-            color: white;
-            display: flex;
-            align-items: center;
-            transition: 0.4s;
-            backdrop-filter: blur(10px);
-        }
-
-        .menu-btn:hover {
-            transform: scale(1.05);
-            background: #1a0000;
-            border-color: var(--primary-glow);
-            box-shadow: 0 0 25px rgba(255, 0, 0, 0.3);
-        }
-
-        .menu-btn i {
-            font-size: 1.8rem;
-            color: var(--primary-glow);
-            text-shadow: 0 0 10px var(--primary-glow);
-            margin-right: 20px;
-            width: 35px;
-            text-align: center;
-        }
-
-        .menu-text b {
-            display: block;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1rem;
-            letter-spacing: 1px;
-        }
-
-        .menu-text small {
-            font-size: 0.7rem;
-            color: #777;
-        }
-
-        /* Footer */
-        .footer {
-            margin-top: auto;
-            padding: 40px 0;
-            text-align: center;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.6rem;
-            color: #444;
-            letter-spacing: 2px;
-        }
-
-        .red-line {
-            height: 1px;
-            width: 50px;
-            background: var(--primary-glow);
-            margin: 20px auto;
-            box-shadow: 0 0 10px var(--primary-glow);
-        }
+        /* Animations */
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        .glitch-active { animation: glitch 0.2s linear; }
+        @keyframes glitch { 0% { transform: translate(0); } 20% { transform: translate(-5px, 5px); } 40% { transform: translate(5px, -5px); } 100% { transform: translate(0); } }
+        #particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
     </style>
 </head>
 <body>
 
+<div id="particles"></div>
+
+<div id="music-toggle" onclick="toggleMusic()">
+    <i id="music-icon" class="fas fa-volume-mute"></i>
+</div>
+
 <div class="container">
+    <div class="status-bar">
+        <div class="dot"></div>
+        <span style="font-family:'Orbitron'; font-size: 0.6rem; color: #00ff00;">SYSTEM ONLINE - ENCRYPTED</span>
+    </div>
+    
+    <marquee class="marquee-alert">
+        ⚠️ ALERT: HARGA PREMIUM APPS SEDANG PROMO // SUNTIK SOSMED GARANSI 30 HARI // ADMIN ONLINE 24/7 ⚠️
+    </marquee>
+
     <div class="banner-container">
-        <img src="https://files.catbox.moe/hnjp33.jpg">
+        <video autoplay muted loop playsinline id="bannerVideo">
+            <source src="https://files.catbox.moe/b73vw2.mp4" type="video/mp4">
+        </video>
     </div>
 
     <header>
         <h1>RANXYZ</h1>
-        <div class="tagline">Digital Underworld</div>
-        <div class="red-line"></div>
+        <p>DIGITAL UNDERWORLD</p>
     </header>
 
     <div class="menu-list">
         <a href="apk.html" class="menu-btn">
-            <i class="fas fa-skull"></i>
+            <i class="fas fa-biohazard"></i>
             <div class="menu-text">
                 <b>PREMIUM APPS</b>
                 <small>Netflix, Spotify, Canva Pro</small>
@@ -167,7 +106,7 @@
             <i class="fas fa-ghost"></i>
             <div class="menu-text">
                 <b>SOCIAL BOOSTER</b>
-                <small>TikTok & Instagram Services</small>
+                <small>TikTok & Instagram Power</small>
             </div>
         </a>
 
@@ -175,15 +114,71 @@
             <i class="fas fa-eye"></i>
             <div class="menu-text">
                 <b>TESTIMONIALS</b>
-                <small>Lihat Bukti Amanah di Saluran</small>
+                <small>Verified Proof in WhatsApp</small>
             </div>
         </a>
     </div>
 
-    <div class="footer">
-        POWERED BY RANXYZ OFFICIAL // EST 2026
+    <div style="margin-top: 40px; font-family:'Orbitron'; font-size:0.6rem; color:#444; text-align:center;">
+        IP: <span id="user-ip">114.124.xx.xx</span> | DEVICE: <span id="user-dev">DETECTED</span><br>
+        RANXYZ OFFICIAL &copy; 2026
     </div>
 </div>
+
+<div id="purchase-notif">
+    <i class="fas fa-shopping-cart" style="color: var(--primary);"></i>
+    <div>
+        <span id="n-user" style="font-weight:bold; color:var(--primary);">User***</span> 
+        order <br>
+        <span id="n-item" style="color:#4cd137;">Netflix Premium</span>
+    </div>
+</div>
+
+<script>
+    // 1. Music Logic
+    const music = document.getElementById('bg-music');
+    const mIcon = document.getElementById('music-icon');
+    let playing = false;
+    function toggleMusic() {
+        if(!playing) { music.play(); mIcon.classList.replace('fa-volume-mute', 'fa-volume-up'); }
+        else { music.pause(); mIcon.classList.replace('fa-volume-up', 'fa-volume-mute'); }
+        playing = !playing;
+    }
+
+    // 2. Click & Glitch Effect
+    document.querySelectorAll('.menu-btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            document.getElementById('click-sound').play();
+            document.body.classList.add('glitch-active');
+            if(!this.href.includes('whatsapp')) {
+                e.preventDefault();
+                setTimeout(() => window.location.href = this.href, 300);
+            }
+        });
+    });
+
+    // 3. Purchase Notification
+    const u = ["Alex***", "Budi***", "Siska***", "Rian***", "Eko***", "Dewi***"];
+    const i = ["Netflix UHD", "Spotify 1th", "1K TikTok Like", "Canva Pro", "10K IG Views"];
+    setInterval(() => {
+        const n = document.getElementById('purchase-notif');
+        document.getElementById('n-user').innerText = u[Math.floor(Math.random()*u.length)];
+        document.getElementById('n-item').innerText = i[Math.floor(Math.random()*i.length)];
+        n.style.transform = "translateX(0)";
+        setTimeout(() => n.style.transform = "translateX(-150%)", 4000);
+    }, 15000);
+
+    // 4. IP & Particles
+    document.getElementById('user-dev').innerText = navigator.platform.split(' ')[0];
+    const parts = document.getElementById('particles');
+    for(let j=0; j<30; j++){
+        let p = document.createElement('div');
+        p.style.cssText = `position:absolute; width:2px; height:2px; background:red; top:${Math.random()*100}%; left:${Math.random()*100}%; box-shadow:0 0 5px red; animation: float 5s infinite; opacity:${Math.random()};`;
+        parts.appendChild(p);
+    }
+</script>
+
+<style> @keyframes float { 0% { transform:translateY(0); } 100% { transform:translateY(-100px); } } </style>
 
 </body>
 </html>
