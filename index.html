@@ -3,155 +3,185 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RANXYZ OFFICIAL | UNDERWORLD STORE</title>
+    <title>RANXYZ OFFICIAL | DARK STORE</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Nosifer&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nosifer&family=Orbitron:wght@400;700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #ff0000;
-            --dark-bg: #050505;
-            --card-bg: rgba(20, 20, 20, 0.9);
+            --primary-glow: #ff0000;
+            --secondary-glow: #330000;
+            --bg-dark: #050505;
+            --card-bg: rgba(15, 15, 15, 0.9);
         }
 
         body {
-            font-family: 'Segoe UI', sans-serif;
-            background-color: var(--dark-bg);
-            background-image: radial-gradient(circle at top, #300000, #050505);
-            color: white;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at top, #2b0000, #050505);
+            color: #ffffff;
             margin: 0;
             display: flex;
             justify-content: center;
+            overflow-x: hidden;
         }
 
         .container {
             width: 100%;
             max-width: 450px;
             padding: 20px;
-            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
-        /* Banner Glitch */
-        .banner-box {
+        /* Banner Glitch Style */
+        .banner-container {
             width: 100%;
-            border: 2px solid var(--primary);
+            border: 2px solid var(--primary-glow);
             border-radius: 15px;
             overflow: hidden;
-            box-shadow: 0 0 20px var(--primary);
-            margin-bottom: 20px;
+            box-shadow: 0 0 20px var(--primary-glow);
+            margin-bottom: 25px;
+            position: relative;
         }
 
-        .banner-box img {
+        .banner-container img {
             width: 100%;
             display: block;
+            filter: contrast(110%) brightness(80%);
         }
+
+        /* Header Text */
+        header { text-align: center; margin-bottom: 30px; }
 
         h1 {
             font-family: 'Nosifer', cursive;
-            color: var(--primary);
-            font-size: 2rem;
-            text-shadow: 0 0 10px var(--primary);
-            margin: 10px 0;
+            font-size: 2.2rem;
+            color: var(--primary-glow);
+            text-shadow: 0 0 15px var(--primary-glow);
+            margin: 0;
+            letter-spacing: 2px;
         }
 
         .tagline {
             font-family: 'Orbitron', sans-serif;
             font-size: 0.7rem;
-            letter-spacing: 3px;
             color: #888;
-            margin-bottom: 30px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 10px;
         }
 
-        /* Menu Buttons */
+        /* Menu List */
         .menu-list {
             display: flex;
             flex-direction: column;
             gap: 15px;
         }
 
-        .btn-link {
+        .menu-btn {
             background: var(--card-bg);
             border: 1px solid #333;
-            border-left: 5px solid var(--primary);
+            border-left: 5px solid var(--primary-glow);
             padding: 20px;
-            border-radius: 10px;
+            border-radius: 12px;
             text-decoration: none;
             color: white;
             display: flex;
             align-items: center;
-            transition: 0.3s;
-            position: relative;
+            transition: 0.4s;
+            backdrop-filter: blur(10px);
         }
 
-        .btn-link:hover {
-            transform: scale(1.03);
+        .menu-btn:hover {
+            transform: scale(1.05);
             background: #1a0000;
-            border-color: var(--primary);
-            box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+            border-color: var(--primary-glow);
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.3);
         }
 
-        .btn-link i {
-            font-size: 1.5rem;
+        .menu-btn i {
+            font-size: 1.8rem;
+            color: var(--primary-glow);
+            text-shadow: 0 0 10px var(--primary-glow);
             margin-right: 20px;
-            color: var(--primary);
+            width: 35px;
+            text-align: center;
         }
 
-        .btn-text b {
+        .menu-text b {
             display: block;
             font-family: 'Orbitron', sans-serif;
             font-size: 1rem;
+            letter-spacing: 1px;
         }
 
-        .btn-text small {
+        .menu-text small {
             font-size: 0.7rem;
-            color: #666;
+            color: #777;
         }
 
+        /* Footer */
         .footer {
-            margin-top: 50px;
+            margin-top: auto;
+            padding: 40px 0;
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
             font-size: 0.6rem;
             color: #444;
             letter-spacing: 2px;
+        }
+
+        .red-line {
+            height: 1px;
+            width: 50px;
+            background: var(--primary-glow);
+            margin: 20px auto;
+            box-shadow: 0 0 10px var(--primary-glow);
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <div class="banner-box">
-        <img src="banner.jpg" alt="RANXYZ BANNER">
+    <div class="banner-container">
+        <img src="https://files.catbox.moe/hnjp33.jpg">
     </div>
 
-    <h1>RANXYZ</h1>
-    <p class="tagline"> APLIKASI PREMIUM & SUNTIK SOSMED</p>
+    <header>
+        <h1>RANXYZ</h1>
+        <div class="tagline">Digital Underworld</div>
+        <div class="red-line"></div>
+    </header>
 
     <div class="menu-list">
-        <a href="apk.html" class="btn-link">
+        <a href="apk.html" class="menu-btn">
             <i class="fas fa-skull"></i>
-            <div class="btn-text">
-                <b>APLIKASI PREMIUM</b>
-                <small>Netflix, Canva, Spotify, etc.</small>
+            <div class="menu-text">
+                <b>PREMIUM APPS</b>
+                <small>Netflix, Spotify, Canva Pro</small>
             </div>
         </a>
 
-        <a href="sosmed.html" class="btn-link">
-            <i class="fas fa-bolt"></i>
-            <div class="btn-text">
-                <b>SUNTIK SOSMED</b>
+        <a href="sosmed.html" class="menu-btn">
+            <i class="fas fa-ghost"></i>
+            <div class="menu-text">
+                <b>SOCIAL BOOSTER</b>
                 <small>TikTok & Instagram Services</small>
             </div>
         </a>
 
-        <a href="https://whatsapp.com/channel/0029VbBdZlXAInPcNAveOA3s" target="_blank" class="btn-link">
+        <a href="https://whatsapp.com/channel/KODE_SALURAN_ANDA" target="_blank" class="menu-btn">
             <i class="fas fa-eye"></i>
-            <div class="btn-text">
+            <div class="menu-text">
                 <b>TESTIMONIALS</b>
-                <small>Cek Bukti di Saluran WhatsApp</small>
+                <small>Lihat Bukti Amanah di Saluran</small>
             </div>
         </a>
     </div>
 
     <div class="footer">
-        POWERED BY RANXYZ OFFICIAL &copy; 2026
+        POWERED BY RANXYZ OFFICIAL // EST 2026
     </div>
 </div>
 
